@@ -38,6 +38,9 @@ jobs:
           cp -r xpad SOURCES/
           cp kernelmodules.spec SPECS/
 
+      - name: Fetch URL sources
+        run: spectool --get-files --sourcedir SPECS/*.spec
+
       - name: Build RPM
         id: build
         run: |
